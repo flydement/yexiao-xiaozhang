@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../style.css"></head><body>
+<div id="app"><header id="top"></header><div id="guide"></div><main><section id="left"><nav id="tabs"></nav><div id="panel"></div></section><aside id="side"></aside></main></div>
+<div id="modal" hidden></div><div id="toast"></div><pre id="out"></pre>
+<script>window.onerror=(m,u,l)=>{document.getElementById('out').textContent+='ERR '+m+' @'+l+'\n'};localStorage.clear();</script>
+<script src="../game.js"></script><script src="../ui.js"></script>
+<script>
+const out=[];const $=s=>document.querySelector(s);
+const click=el=>{if(!el)throw new Error('missing element');el.click()};
+const byA=(a,x)=>[...document.querySelectorAll(`[data-a="${a}"]`)].filter(e=>!x||Object.entries(x).every(([k,v])=>e.dataset[k]===v))[0];
+try{
+ click($('[data-a="close"]')); // 说明弹窗
+ click(byA('tab',{v:'teach'}));
+ click(byA('hire',{id:'zhou',mode:'fixed'}));click(byA('hire',{id:'lin',mode:'fixed'}));click(byA('hire',{id:'mo',mode:'fixed'}));
+ click(byA('tab',{v:'sched'}));
+ // 点空格->选课->确认
+ const open=(slot,room,c,teacher)=>{click(byA('newclass',{slot,room}));click(byA('pickc',{course:c}));
+   const f=document.querySelector('[data-f="teacherId"]');f.value=teacher;f.dispatchEvent(new Event('change',{bubbles:true}));
+   out.push('check:'+document.getElementById('chk').textContent.slice(0,80));click(byA('openclass'));};
+ open('Tue','A','bdj','zhou');open('SatAM','B','cal','lin');open('Fri','A','gui','mo');
+ // 冲突测试:同教室同时段
+ click(document.querySelector('td.cell.has'))
+ out.push('cell-occupied-opens-class-detail:'+!!document.querySelector('[data-a="cancelcls"]'));click(byA('close'));
+ click(byA('tab',{v:'recruit'}));click(byA('news',{i:'2'}));click(byA('poster'));
+ $('#trC').value='bdj';$('#trT').value='zhou';click(byA('trial'));
+ for(const t of ['market','books','sched'])click(byA('tab',{v:t}));
+ let n=0;
+ while(n++<60){
+   const m=document.getElementById('modal');
+   if(!m.hidden){const ev=m.querySelector('[data-a="ev"]');if(ev){ if(m.textContent.includes('学期结算'))break; const btns=m.querySelectorAll('[data-a="ev"]');btns[m.textContent.includes('学员成果展')?1:0].click();continue}}
+   if(!byA('next')||byA('next').disabled)break;
+   if(__game.S.week<=6){click(byA('tab',{v:'recruit'}));click(byA('news',{i:String(n%4)}));}
+   click(byA('next'));
+ }
+ const S=__game.S;out.push('final phase='+S.phase+' sem='+S.sem+' week='+S.week+' cash='+Math.round(S.cash)+' classes='+S.classes.length+' queue='+S.queue.length);
+ out.push('modal:'+document.getElementById('modal').textContent.slice(0,120));
+ // 存档读取
+ const saved=localStorage.getItem(G.SAVE_KEY);out.push('saved bytes='+(saved||'').length);
+ // 进入下一学期
+ const ev=document.querySelector('#modal [data-a="ev"]');if(ev)ev.click();
+ out.push('after: sem='+__game.S.sem+' week='+__game.S.week+' phase='+__game.S.phase);
+ click(byA('tab',{v:'sched'}));
+ out.push('OK');
+}catch(e){out.push('EXC '+e.message+' '+e.stack)}
+document.getElementById('out').textContent+=out.join('\n');
+</script></body></html>

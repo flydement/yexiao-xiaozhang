@@ -12,11 +12,11 @@ const SLOTS = [
 ];
 const WEEKDAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const SEGS = [
-  { id: 0, name: '下班白领', icon: '🧑‍💼', pay: [500, 900], pref: ['photo', 'jazz', 'gui'] },
-  { id: 1, name: '年轻宝妈', icon: '👩‍🍼', pay: [300, 700], pref: ['bdj', 'photo', 'cal'] },
-  { id: 2, name: '退休长辈', icon: '👵', pay: [200, 550], pref: ['cal', 'bdj', 'gui'] },
-  { id: 3, name: '情侣朋友', icon: '🧑‍🤝‍🧑', pay: [400, 700], pref: ['jazz', 'gui', 'photo'] },
-  { id: 4, name: '自由职业', icon: '🧑‍💻', pay: [600, 1000], pref: ['photo', 'gui', 'cal'] },
+  { id: 0, name: '下班白领', icon: '🧑‍💼', pay: [500, 900], pref: ['photo', 'jazz', 'gui'], pref2: ['coffee', 'video', 'voice'] },
+  { id: 1, name: '年轻宝妈', icon: '👩‍🍼', pay: [300, 700], pref: ['bdj', 'photo', 'cal'], pref2: ['book', 'craft', 'coffee'] },
+  { id: 2, name: '退休长辈', icon: '👵', pay: [200, 550], pref: ['cal', 'bdj', 'gui'], pref2: ['craft', 'book', 'voice'] },
+  { id: 3, name: '情侣朋友', icon: '🧑‍🤝‍🧑', pay: [400, 700], pref: ['jazz', 'gui', 'photo'], pref2: ['coffee', 'craft', 'voice'] },
+  { id: 4, name: '自由职业', icon: '🧑‍💻', pay: [600, 1000], pref: ['photo', 'gui', 'cal'], pref2: ['video', 'voice', 'coffee'] },
 ];
 const SEG_COUNT = [31, 18, 23, 10, 8];
 // 各人群对各时段的方便程度(0-100)
@@ -32,6 +32,11 @@ const COURSES = {
   bdj: { id: 'bdj', name: '八段锦养生', weeks: 8, cap: 20, min: 8, tuition: 399, material: 30, room: 'normal', tag: '养生', renew: 0.70, color: '#5f9a78', note: '单价低、易满班' },
   gui: { id: 'gui', name: '吉他弹唱', weeks: 10, cap: 10, min: 5, tuition: 699, material: 60, room: 'normal', tag: '吉他', renew: 0.60, color: '#c4743c', note: '青年社交,成果展亮点' },
   jazz: { id: 'jazz', name: '爵士舞', weeks: 10, cap: 16, min: 8, tuition: 699, material: 30, room: 'dance', tag: '舞蹈', renew: 0.65, color: '#b5547a', note: '需舞蹈房,人气高、退费也高' },
+  coffee: { id: 'coffee', name: '咖啡拉花', weeks: 6, cap: 10, min: 5, tuition: 699, material: 80, room: 'bar', tag: '咖啡', renew: 0.50, color: '#7a5640', note: '需咖啡吧台,白领爱,材料贵' },
+  craft: { id: 'craft', name: '手作花艺', weeks: 8, cap: 12, min: 6, tuition: 599, material: 70, room: 'normal', tag: '手作', renew: 0.60, color: '#a35b8f', note: '宝妈与长辈都爱,稳' },
+  video: { id: 'video', name: '短视频剪辑', weeks: 8, cap: 12, min: 6, tuition: 799, material: 20, room: 'normal', tag: '剪辑', renew: 0.45, color: '#3f8a9a', note: '客单价高,偏年轻人,续报低' },
+  voice: { id: 'voice', name: '配音朗读', weeks: 6, cap: 10, min: 5, tuition: 599, material: 20, room: 'normal', tag: '配音', renew: 0.50, color: '#6c6fb5', note: '小班,晚间受欢迎' },
+  book: { id: 'book', name: '亲子绘本', weeks: 6, cap: 10, min: 5, tuition: 499, material: 40, room: 'normal', tag: '绘本', renew: 0.65, color: '#d08a4a', note: '宝妈首选,周末为佳' },
   photo: { id: 'photo', name: '手机摄影', weeks: 6, cap: 12, min: 6, tuition: 599, material: 50, room: 'normal', tag: '摄影', renew: 0.40, color: '#4f7fb0', note: '白领多' },
 };
 const COURSE_IDS = Object.keys(COURSES);
@@ -40,6 +45,11 @@ const TEACHERS = {
   zhou: { id: 'zhou', name: '周姨', icon: '🧘', skills: ['bdj'], teach: 72, pop: 50, stab: 95, rate: 200, trait: '社区威望高', risk: '只上周中晚课', slots: WEEKDAY, comments: ['周姨喊大家一起练,气氛好', '跟着周姨腰不酸了', '周姨还带了自家种的菜'] },
   mo: { id: 'mo', name: '老莫', icon: '🎸', skills: ['gui'], teach: 80, pop: 35, stab: 85, rate: 260, trait: '随和,会带学员组乐队', risk: '嗓子不好会临时请假', comments: ['老莫说下次排个小合奏', '今天终于弹顺了F和弦', '老莫的嗓子又哑了'] },
   ken: { id: 'ken', name: '阿 KEN', icon: '🕺', skills: ['jazz'], teach: 75, pop: 85, stab: 45, rate: 420, trait: '网红型、粉丝多', risk: '被同行挖角,要求分成40%', comments: ['今天阿 KEN 多教了一段,赚到了', '阿 KEN 拍的视频我都点赞了', '阿 KEN 迟到了十分钟'] },
+  ann: { id: 'ann', name: '阿宁', icon: '☕', skills: ['coffee'], teach: 78, pop: 65, stab: 60, rate: 320, trait: '咖啡师出身,爱聊天', risk: '嫌排课太满会闹情绪', comments: ['阿宁的拉花天鹅成了!', '今天闻着咖啡香,好治愈', '阿宁说下次教冰滴'] },
+  qin: { id: 'qin', name: '秦姐', icon: '💐', skills: ['craft'], teach: 80, pop: 55, stab: 80, rate: 260, trait: '细腻,爱讲故事', risk: '材料预算大,爱加料', comments: ['秦姐帮我改了花束比例', '今天做的干花送给妈妈了', '秦姐的花店有好多花材'] },
+  jay: { id: 'jay', name: '小杰', icon: '🎬', skills: ['video'], teach: 74, pop: 75, stab: 55, rate: 360, trait: '博主,节奏快', risk: '可能私下接商单', comments: ['小杰教的转场好炫', '剪完发朋友圈有人点赞了', '小杰讲得有点快'] },
+  yu: { id: 'yu', name: '小雨', icon: '🎙', skills: ['voice'], teach: 82, pop: 60, stab: 65, rate: 300, trait: '播音专业,声音好听', risk: '周末常有商演', comments: ['小雨的气息课太有用了', '今天读了一段散文', '小雨夸我声音有磁性'] },
+  tong: { id: 'tong', name: '童老师', icon: '📖', skills: ['book'], teach: 84, pop: 45, stab: 88, rate: 240, trait: '幼教老师,特别耐心', risk: '只想上周末', slots: ['SatAM', 'SatPM', 'SunAM', 'SunPM'], comments: ['童老师讲故事孩子都听迷了', '亲子共读好温馨', '今天一起做了绘本小书'] },
   liu: { id: 'liu', name: '大刘', icon: '📷', skills: ['photo'], teach: 76, pop: 45, stab: 70, rate: 300, trait: '实用派,说话直', risk: '课堂爱吐槽学员', comments: ['大刘教的构图真能用', '大刘又吐槽我的照片了', '外拍那次最有收获'] },
 };
 const TEACHER_IDS = Object.keys(TEACHERS);
@@ -62,7 +72,7 @@ const VENUES = [
   { name: '校区走廊', cost: 500, power: 1 }, { name: '社区广场', cost: 1500, power: 2 },
   { name: '合作书店', cost: 2500, power: 2.6 }, { name: '文化馆', cost: 3000, power: 3 },
 ];
-const LABEL = { tuition: '学费', material: '材料费', matcost: '物料耗材', refund: '退费', pay: '教师课酬', fixed: '房租工资水电', promo: '推广', rent: '场地出租', event: '事件/活动', fund: '微基金', penalty: '违约金/罚款', build: '改造' };
+const LABEL = { tuition: '学费', ta: '助教补贴', material: '材料费', matcost: '物料耗材', refund: '退费', pay: '教师课酬', fixed: '房租工资水电', promo: '推广', rent: '场地出租', event: '事件/活动', fund: '微基金', penalty: '违约金/罚款', build: '改造' };
 const WEEK_FIXED = 1825;
 const SAVE_KEY = 'yexiao_xiaozhang_save_v1';
 
@@ -89,11 +99,11 @@ function dateInfo(s) {
 /* ================= 新游戏 ================= */
 function newGame(seed) {
   const s = {
-    v: 1, rng: (seed == null ? (Date.now() & 0xffffffff) : seed) >>> 0, sem: 1, week: 0, phase: 'prep', cash: 40000, rep: 0,
+    v: 2, rng: (seed == null ? (Date.now() & 0xffffffff) : seed) >>> 0, sem: 1, week: 0, phase: 'prep', cash: 40000, rep: 0,
     rooms: [{ id: 'A', name: 'A 普通教室', cap: 20, type: 'normal' }, { id: 'B', name: 'B 普通教室', cap: 16, type: 'normal' }],
     teachers: {}, classes: [], students: [], log: [], report: [], wk: {}, tot: {}, lastWk: {},
-    flags: { poster: 0, referral: true, rent: false, charity: 0, fundUsed: false, buzz: 1, done: {}, trialWeek: -1, newsWeek: -1, envBonus: 0, earlyBird: false, charityDone: 0 },
-    skip: {}, queue: [], adv: 0, owed: 0, nextId: 1, sem1: null, summary: null, history: [], ended: false,
+    flags: { poster: 0, referral: true, rent: false, charity: 0, fundUsed: false, buzz: 1, done: {}, trialWeek: -1, newsWeek: -1, envBonus: 0, earlyBird: false, charityDone: 0, power: 0 },
+    tas: [], skip: {}, queue: [], adv: 0, owed: 0, nextId: 1, sem1: null, summary: null, history: [], ended: false,
   };
   TEACHER_IDS.forEach(id => { s.teachers[id] = { hired: false, mode: 'fixed', share: 0.35, relation: 60, mood: 70, rateMult: 1, left: false }; });
   let id = 0; const bySeg = [];
@@ -111,14 +121,17 @@ function newGame(seed) {
 function makeStudent(s, id, seg) {
   const sg = SEGS[seg]; const pool = sg.pref.slice(); const interests = [];
   while (interests.length < 2) { const c = pool.splice(Math.floor(rnd(s) * pool.length), 1)[0]; interests.push(c); }
+  if (chance(s, 0.4)) { const o = pick(s, sg.pref2); if (!interests.includes(o)) interests.push(o); }
   if (chance(s, 0.15)) { const o = pick(s, COURSE_IDS); if (!interests.includes(o)) interests.push(o); }
   const icon = seg === 2 ? (chance(s, 0.5) ? '👵' : '👴') : sg.icon;
   return { id, name: pick(s, SURN) + pick(s, GIVEN[seg]), seg, icon, maxPay: Math.round(sg.pay[0] + rnd(s) * (sg.pay[1] - sg.pay[0])), interests, circle: 0, state: 'idle', awareWeeks: 0, intent: null, renewNext: false, classId: null, sat: 60, lowWeeks: 0, complained: false, earlyBird: false, ref: false, paid: 0, ever: false };
 }
 
 /* ================= 教师 ================= */
+const hasTA = (s, tid) => (s.tas || []).some(x => x.tid === tid);
+const teachLimit = (s, tid) => hasTA(s, tid) ? 6 : 4;
 function teacherQ(s, tid, fatigue) {
-  const t = TEACHERS[tid], ts = s.teachers[tid]; let q = t.teach;
+  const t = TEACHERS[tid], ts = s.teachers[tid]; let q = t.teach + (hasTA(s, tid) ? 3 : 0);
   if (fatigue) q -= 15; if (ts.mood < 40) q -= 8; if (ts.relation > 80) q += 3;
   return clamp(q, 20, 100);
 }
@@ -138,10 +151,13 @@ function interestedPool(s, courseId) {
 }
 function estimateFill(s, p) {
   const c = COURSES[p.courseId], t = TEACHERS[p.teacherId];
-  const pool = interestedPool(s, c.id); const n = pool.length || 0;
+  const pool = interestedPool(s, c.id);
+  // 同一门课已排的班会分走一部分潜在学员
+  const claimed = live(s).filter(o => o.courseId === c.id && o.id !== p.ignoreId).reduce((a, o) => a + Math.max(o.students.length, Math.round(o.cap * 0.5)), 0);
+  const n = Math.max(0, (pool.length || 0) - claimed);
   const price = p.price || c.tuition;
-  const bs = n ? avg(pool.map(st => price <= st.maxPay ? 1 : price <= st.maxPay * 1.2 ? 0.4 : 0.05)) : 0;
-  const cv = n ? avg(pool.map(st => CONV[st.seg][p.slot])) : 70;
+  const bs = pool.length ? avg(pool.map(st => price <= st.maxPay ? 1 : price <= st.maxPay * 1.2 ? 0.4 : 0.05)) : 0;
+  const cv = pool.length ? avg(pool.map(st => CONV[st.seg][p.slot])) : 70;
   const f = (cv / 70) * (0.85 + (t ? t.pop : 40) / 250 + 0.04 * repLevel(s.rep));
   const hi = Math.min(p.cap || c.cap, Math.round(n * 0.62 * f * bs));
   const lo = Math.min(hi, Math.round(n * 0.28 * f * bs));
@@ -149,25 +165,26 @@ function estimateFill(s, p) {
 }
 function checkClass(s, p) {
   const issues = []; const c = COURSES[p.courseId], t = TEACHERS[p.teacherId]; const ts = s.teachers[p.teacherId];
-  const room = s.rooms.find(r => r.id === p.room); const end = p.start + c.weeks - 1;
+  const room = s.rooms.find(r => r.id === p.room); const end = p.end || (p.start + c.weeks - 1);
+  const liveO = () => live(s).filter(o => o.id !== p.ignoreId);
   const R = x => issues.push({ lv: 'red', text: x }), Y = x => issues.push({ lv: 'yellow', text: x });
   if (!t) R('请选择老师'); else if (!ts.hired || ts.left) R(`${t.name}还没有聘用`); else if (!t.skills.includes(c.id)) R(`${t.name}不教${c.name}`);
-  if (t && t.slots && !t.slots.includes(p.slot)) R(`${t.name}只上周一至周五晚`);
+  if (t && t.slots && !t.slots.includes(p.slot)) R(`${t.name}只上${t.slots === WEEKDAY ? '周一至周五晚' : '周末'}`);
   if (!room) R('请选择教室');
   if (p.start < Math.max(1, s.week)) R('开班周已经过去');
   if (end > 12) R(`${c.weeks}周的课最晚第${13 - c.weeks}周开班,否则排出学期`);
-  const clash = live(s).find(o => o.room === p.room && o.slot === p.slot && overlap(o.start, clsEnd(o), p.start, end));
+  const clash = liveO().find(o => o.room === p.room && o.slot === p.slot && overlap(o.start, clsEnd(o), p.start, end));
   if (clash) R(`教室冲突:${COURSES[clash.courseId].name}占用(第${clash.start}-${clsEnd(clash)}周)`);
   if (t) {
-    const busy = live(s).find(o => o.teacherId === t.id && o.slot === p.slot && overlap(o.start, clsEnd(o), p.start, end));
+    const busy = liveO().find(o => o.teacherId === t.id && o.slot === p.slot && overlap(o.start, clsEnd(o), p.start, end));
     if (busy) R(`老师忙:${t.name}该时段已有${COURSES[busy.courseId].name}`);
     else {
       let over = false;
-      for (let w = p.start; w <= end; w++) if (live(s).filter(o => o.teacherId === t.id && o.start <= w && clsEnd(o) >= w).length + 1 > 4) over = true;
-      if (over) Y(`${t.name}每周已超过4个课时,会疲劳、教学质量下降`);
+      for (let w = p.start; w <= end; w++) if (liveO().filter(o => o.teacherId === t.id && o.start <= w && clsEnd(o) >= w).length + 1 > teachLimit(s, t.id)) over = true;
+      if (over) Y(`${t.name}每周已超过${teachLimit(s, t.id)}个课时,会疲劳、教学质量下降`);
     }
   }
-  if (room && c.room === 'dance' && room.type !== 'dance') Y('普通教室没有镜子和地胶,满意度偏低(可改造舞蹈房)');
+  if (room && c.room !== 'normal' && room.type !== c.room) Y(c.room === 'dance' ? '普通教室没有镜子和地胶,满意度偏低(可改造舞蹈房)' : '没有咖啡吧台,满意度偏低(可改造咖啡吧台)');
   if (room && p.cap > room.cap) R(`教室只有${room.cap}个座位`);
   if (p.slot) {
     const est = estimateFill(s, p);
@@ -278,7 +295,7 @@ function startCheck(s) {
 function satTarget(s, cls, st, q) {
   const c = COURSES[cls.courseId]; const room = s.rooms.find(r => r.id === cls.room);
   const match = st.interests.includes(c.id) ? 90 : 50; const conv = CONV[st.seg][cls.slot];
-  const env = (c.room === 'dance' && room.type !== 'dance') ? 50 : 80 + s.flags.envBonus;
+  const env = (c.room !== 'normal' && room.type !== c.room) ? 50 : 80 + s.flags.envBonus;
   const mates = st.circle && cls.students.some(i => i !== st.id && s.students[i].circle === st.circle);
   const atm = 40 + (mates ? 15 : 0) + 35 * Math.min(1, cls.students.length / cls.cap / 0.8);
   const result = 35 + 65 * (cls.week / cls.weeks);
@@ -295,7 +312,7 @@ function simulateWeek(s) {
   running.forEach(c => {
     if (c.skipped) { note(s, `「${COURSES[c.courseId].name}」本周停课`); return; }
     const co = COURSES[c.courseId], t = TEACHERS[c.teacherId], ts = s.teachers[c.teacherId];
-    const q = teacherQ(s, c.teacherId, tcount[c.teacherId] > 4);
+    const q = teacherQ(s, c.teacherId, tcount[c.teacherId] > teachLimit(s, c.teacherId));
     c.week++;
     let att = 0;
     c.students.forEach(id => {
@@ -328,7 +345,7 @@ function simulateWeek(s) {
     });
   });
   // 疲劳提醒
-  Object.keys(tcount).forEach(tid => { if (tcount[tid] > 4) talk.push({ text: `${TEACHERS[tid].name}本周排了${tcount[tid]}节,太累了`, good: false }); });
+  Object.keys(tcount).forEach(tid => { if (tcount[tid] > teachLimit(s, tid)) talk.push({ text: `${TEACHERS[tid].name}本周排了${tcount[tid]}节,太累了`, good: false }); });
   s.report = talk.slice(0, 6);
   if (s.flags.rent) {
     let n = 0; s.rooms.forEach(r => SLOTS.filter(x => !x.night).forEach(x => { if (!running.some(c => c.room === r.id && c.slot === x.id)) n++; }));
@@ -355,7 +372,7 @@ function finishClass(s, c) {
 
 /* ================= 事件 ================= */
 function leaveTeacher(s, tid) {
-  s.teachers[tid].left = true;
+  s.teachers[tid].left = true; s.tas = (s.tas || []).filter(x => x.tid !== tid);
   s.classes.filter(c => c.teacherId === tid && ['recruit', 'running', 'pending'].includes(c.status)).forEach(c => cancelClass(s, c, true));
 }
 function circleFallout(s, st) {
@@ -399,6 +416,22 @@ const E = {
   cashShort: { title: '资金吃紧', text: s => `账上现金 ¥${Math.round(s.cash)}。可以和老师们沟通,把本周课酬延后一周发放。`, opts: s => [
     { t: '延后课酬一周(群里说明)', fn: s => { const amt = Math.min(-s.cash, Math.abs(s.wk.pay || 0)); s.cash += amt; s.wk.pay += amt; s.owed += amt; return `延后 ¥${Math.round(amt)},下周补发`; } },
     { t: '硬撑', fn: () => '先这样' }] },
+  privateGig: { title: '老师私下接单', text: (s, d) => `${TEACHERS[d.tid].name}在外面接了商单,这周想请一次假。听说对方给的价不低。`, opts: (s, d) => [
+    { t: '批准,但要求补课', fn: s => { s.teachers[d.tid].relation += 5; s.students.filter(x => x.state === 'enrolled').forEach(x => x.sat = Math.max(0, x.sat - 1)); return '补课安排好了,学员略有不满'; } },
+    { t: '不批,谈兼职规则', fn: s => { const ts = s.teachers[d.tid]; ts.relation -= 8; if (chance(s, 0.25 * (1 - TEACHERS[d.tid].stab / 120))) { leaveTeacher(s, d.tid); return '谈崩了,老师离开,班级停办退费'; } return '老师有点不爽,关系 -8,但留下了'; } },
+    { t: '给他加课时费 10% 换忠诚', fn: s => { s.teachers[d.tid].rateMult *= 1.1; s.teachers[d.tid].relation += 8; return '成本升高,关系 +8'; } }] },
+  power: { title: '电费上涨', text: () => '物业通知:本学期起电费上调,每周多 ¥150。也可以换节能灯具一次性解决。', opts: () => [
+    { t: '换节能灯具(¥1,200,不涨价)', fn: s => { money(s, 'event', -1200); s.flags.envBonus += 1; return '换好了,教室更亮'; } },
+    { t: '先认下', fn: s => { s.flags.power = (s.flags.power || 0) + 150; return '每周固定成本 +¥150'; } }] },
+  bookstore: { title: '书店邀约', text: () => '街角书店老板想和你联办一场读书分享会,给你的学员留座位。', opts: () => [
+    { t: '联办(¥400,口碑 +2,拉来新街坊)', fn: s => { money(s, 'event', -400); s.rep += 2; s.students.filter(x => x.state === 'idle').slice(0, 8).forEach(x => { x.state = 'aware'; x.awareWeeks = 0; }); return '分享会很成功,8位街坊知道了夜校'; } },
+    { t: '婉拒', fn: () => '保持专注教学' }] },
+  copycat: { title: '课程被抄袭', text: () => '老吴的「星光夜校」推出了和你一模一样的课程,价格还便宜 15%。', opts: () => [
+    { t: '办免费公开课争口碑(¥500)', fn: s => { money(s, 'event', -500); s.rep += 1.5; s.students.filter(x => x.state === 'idle').slice(0, 5).forEach(x => { x.state = 'aware'; x.awareWeeks = 0; }); return '公开课吸引了老街坊,口碑 +1.5'; } },
+    { t: '不理会', fn: s => { s.students.filter(x => x.state === 'aware').slice(0, 6).forEach(x => { x.state = 'idle'; }); return '6位犹豫的街坊被抢走了'; } }] },
+  groupbuy: { title: '单位团报', text: (s, d) => { const c = s.classes.find(x => x.id === d.cid); return `社区工会想让 ${d.n} 位职工一起报「${COURSES[c.courseId].name}」,要求 85 折。`; }, opts: (s, d) => [
+    { t: '接受团报(85折)', fn: s => { const c = s.classes.find(x => x.id === d.cid); const pool = s.students.filter(x => x.state === 'idle' || x.state === 'aware'); let n = 0; pool.slice(0, d.n).forEach(st => { if (c.students.length >= c.cap) return; const price = Math.round(c.price * 0.85); const co = COURSES[c.courseId]; money(s, 'tuition', price); money(s, 'material', co.material); money(s, 'matcost', -Math.round(co.material * 0.8)); c.students.push(st.id); c.tuitionPaid += price; c.revenue += price + co.material; st.paid = price; st.state = 'enrolled'; st.classId = c.id; st.sat = 62; st.lowWeeks = 0; st.complained = false; st.ever = true; st.intent = null; st.renewNext = false; n++; }); return `团报到账,${n}人入班`; } },
+    { t: '婉拒', fn: () => '保持原价' }] },
   exhibit: { title: '学员成果展', text: () => '学期最后一周,办一场成果展吧。场地和投入越高,曝光越大。', opts: s => VENUES.map((v, i) => ({ t: `${v.name}(¥${v.cost})`, fn: s => exhibit(s, i) })).concat([{ t: '不办了', fn: s => exhibit(s, -1) }]) },
   summary: { title: '学期结算', text: s => s.summary.html, opts: s => s.ended && s.summary.over ? [{ t: '重新开始', fn: s => { s.restart = true; return ''; } }] : [{ t: '进入下一学期', fn: s => { nextSemester(s); return '新学期筹备开始'; } }] },
 };
@@ -406,7 +439,7 @@ function exhibit(s, vi) {
   const done = s.classes.filter(c => c.status === 'done' && c.sem === undefined);
   const sat = avg(done.map(c => c.avgSat || 60)); let power = 0, cost = 0;
   if (vi >= 0) { const v = VENUES[vi]; if (s.cash >= v.cost) { cost = v.cost; power = v.power; money(s, 'event', -cost); } else vi = -1; }
-  const score = clamp(sat * 0.35 + done.length * 5 + cost / 30, 0, 100);
+  const score = clamp(sat * 0.3 + Math.min(done.length, 6) * 6 + cost / 60, 0, 100);
   s.exScore = vi < 0 ? 10 : score; s.rep += vi < 0 ? 0 : 1 + power * 1.5;
   s.students.filter(st => st.state === 'idle').slice(0, Math.round(4 + power * 3)).forEach(st => { st.state = 'aware'; st.awareWeeks = 0; });
   let msg = `成果展办完:曝光评分 ${Math.round(s.exScore)}`;
@@ -431,12 +464,18 @@ function rollEvents(s) {
   if (repLevel(s.rep) >= 1) cand.push({ id: 'bigcorp', k: 'bigcorp' });
   const en = s.students.filter(x => x.state === 'enrolled'); if (en.length && w >= 4) cand.push({ id: 'star', data: { sid: pick(s, en).id }, k: 'star' });
   if (s.teachers.mo.hired && !s.teachers.mo.left && running.some(c => c.teacherId === 'mo')) cand.push({ id: 'sick', k: 'sick' });
+  Object.keys(s.teachers).forEach(tid => { const ts = s.teachers[tid]; if (ts.hired && !ts.left && TEACHERS[tid].pop >= 60 && w >= 3 && !f[key('gig' + tid)] && running.some(c => c.teacherId === tid)) cand.push({ id: 'privateGig', data: { tid }, k: 'gig' + tid }); });
+  if (w >= 2 && !s.flags.powerSeen) cand.push({ id: 'power', k: 'power' });
+  if (repLevel(s.rep) >= 1 && w >= 3) cand.push({ id: 'bookstore', k: 'bookstore' });
+  if (w >= 4 && running.length >= 3) cand.push({ id: 'copycat', k: 'copycat' });
+  { const open = s.classes.filter(c => (c.status === 'recruit' || c.status === 'running') && c.cap - c.students.length >= 5 && c.week <= 3); if (open.length && w >= 2) { const c = pick(s, open); cand.push({ id: 'groupbuy', data: { cid: c.id, n: Math.min(6, c.cap - c.students.length) }, k: 'groupbuy' }); } }
   const ok = cand.filter(c => !f[key(c.k)]); if (!ok.length) return;
-  const c = pick(s, ok); f[key(c.k)] = true; q.push({ id: c.id, data: c.data });
+  const c = pick(s, ok); f[key(c.k)] = true; if (c.id === 'power') s.flags.powerSeen = true; q.push({ id: c.id, data: c.data });
 }
 
 /* ================= 推进 ================= */
 function finishSemester(s) {
+  s.classes.filter(c => c.status === 'running').forEach(c => finishClass(s, c)); // 停课导致没上完的班,学期末强制结课
   const done = s.classes.filter(c => c.status === 'done' && c.sem === undefined);
   s.classes.filter(c => c.status === 'recruit' || c.status === 'pending').forEach(c => cancelClass(s, c, false));
   const enrolledNow = s.students.filter(st => st.ever).length;
@@ -448,7 +487,8 @@ function finishSemester(s) {
   const stab = hired.length ? avg(hired.map(id => s.teachers[id].left ? 20 : TEACHERS[id].stab * 0.7 + s.teachers[id].relation * 0.3)) : 0;
   const ex = s.exScore || 0;
   const sc = { 招生人数: clamp(enrolledNow / 40 * 100, 0, 100), 满班率: fill, 续报率: renew / 0.7, 满意度: sat, 教师稳定度: stab, 成果展影响力: ex };
-  const total = avg(Object.values(sc).map(v => clamp(v, 0, 100)));
+  const W = { 招生人数: 0.3, 满班率: 0.15, 续报率: 0.15, 满意度: 0.15, 教师稳定度: 0.1, 成果展影响力: 0.15 };
+  const total = Object.keys(sc).reduce((a, k) => a + clamp(sc[k], 0, 100) * W[k], 0);
   const grade = total >= 88 ? 'S' : total >= 75 ? 'A' : total >= 60 ? 'B' : total >= 45 ? 'C' : 'D';
   // 结局倾向
   const en = s.students.filter(st => st.ever);
@@ -490,7 +530,8 @@ function advanceWeek(s) {
     s.report = [];
     if (s.week >= 1) {
       if (s.owed > 0) { money(s, 'pay', -s.owed); s.owed = 0; }
-      simulateWeek(s); money(s, 'fixed', -WEEK_FIXED);
+      simulateWeek(s); money(s, 'fixed', -(WEEK_FIXED + (s.flags.power || 0)));
+      if (s.tas.length) { money(s, 'ta', -80 * s.tas.length); s.tas.forEach(x => { const st = s.students[x.sid]; if (st) st.sat = Math.min(100, st.sat + 1); }); }
     }
     s.lastWk = s.wk; s.adv = 0; s.rep = Math.max(0, s.rep);
     if (s.cash < -15000) { s.ended = true; s.summary = { grade: 'D', total: 0, end: '关门歇业', over: true, html: '<p>资金耗尽,夜校关门歇业。</p>' }; s.queue.push({ id: 'summary' }); s.phase = 'summary'; return { ok: true }; }
@@ -531,11 +572,64 @@ function openEarlyBird(s) {
   if (s.flags.earlyBird) return { ok: false, msg: '已经开启' };
   s.flags.earlyBird = true; return { ok: true, msg: '早鸟续报 9 折已开启,续报意向 +10%' };
 }
-function buildDance(s) {
-  if (s.rooms.some(r => r.type === 'dance')) return { ok: false, msg: '已有舞蹈房' };
-  if (s.cash < 6000) return { ok: false, msg: '需要 ¥6,000' };
-  money(s, 'build', -6000); s.rooms.push({ id: 'C', name: 'C 舞蹈房', cap: 16, type: 'dance' }); return { ok: true, msg: '舞蹈房改造完成' };
+function buildDance(s) { return buildRoom(s, 'dance'); }
+function buildRoom(s, type) {
+  const D = { dance: { id: 'C', name: 'C 舞蹈房', cap: 16, cost: 6000 }, bar: { id: 'D', name: 'D 咖啡吧台', cap: 10, cost: 5000 } }[type];
+  if (s.rooms.some(r => r.type === type)) return { ok: false, msg: '已经有了' };
+  if (s.cash < D.cost) return { ok: false, msg: `需要 ¥${D.cost}` };
+  money(s, 'build', -D.cost); s.rooms.push({ id: D.id, name: D.name, cap: D.cap, type }); return { ok: true, msg: `${D.name}改造完成` };
 }
+/* 调课:招生中免费;已开班一次,每位学员满意度 -6 */
+function moveClass(s, cid, slot, room) {
+  const c = s.classes.find(x => x.id === cid);
+  if (!c || !['recruit', 'running', 'pending'].includes(c.status)) return { ok: false, msg: '这个班不能调课' };
+  const running = c.status === 'running';
+  if (running && c.moved) return { ok: false, msg: '开班后只能调一次课' };
+  if (c.slot === slot && c.room === room) return { ok: false, msg: '时段和教室没有变化' };
+  const p = { courseId: c.courseId, teacherId: c.teacherId, room, slot, start: running ? Math.max(1, s.week) : c.start, end: clsEnd(c), price: c.price, cap: c.cap, ignoreId: c.id };
+  const chk = checkClass(s, p);
+  if (chk.lv === 'red') return { ok: false, msg: chk.issues.find(i => i.lv === 'red').text };
+  if (running) { if (s.cash < 100) return { ok: false, msg: '通知学员需要 ¥100' }; money(s, 'event', -100); c.moved = true; c.students.forEach(i => { const st = s.students[i]; st.sat = Math.max(0, st.sat - 6); if (CONV[st.seg][slot] < 55 && chance(s, 0.3)) st.lowWeeks = Math.max(st.lowWeeks, 1); }); }
+  c.slot = slot; c.room = room; note(s, `「${COURSES[c.courseId].name}」调到${slotName(slot)}`);
+  return { ok: true, msg: running ? `已调课,学员满意度 -6(花费¥100)` : '已调课,招生期免费' };
+}
+/* 自动排课推荐:枚举 课程×教室×时段,按预期利润排序 */
+function recommend(s, limit) {
+  const out = []; const start = Math.max(1, s.week);
+  COURSE_IDS.forEach(cid => {
+    const c = COURSES[cid];
+    TEACHER_IDS.filter(tid => TEACHERS[tid].skills.includes(cid) && s.teachers[tid].hired && !s.teachers[tid].left).forEach(tid => {
+      s.rooms.forEach(r => SLOTS.forEach(sl => {
+        const p = { courseId: cid, teacherId: tid, room: r.id, slot: sl.id, start, price: c.tuition, cap: Math.min(c.cap, r.cap) };
+        if (start + c.weeks - 1 > 12) return;
+        const chk = checkClass(s, p); if (chk.lv === 'red' || !chk.est) return;
+        const e = chk.est; const mid = (e.lo + e.hi) / 2; if (e.hi < c.min) return;
+        const ts = s.teachers[tid]; const cost = ts.mode === 'share' ? 0 : teacherRate(s, tid) * c.weeks;
+        const rev = mid * (c.tuition + c.material * 0.2) * (ts.mode === 'share' ? 1 - ts.share : 1);
+        const same = live(s).filter(o => o.courseId === cid).length; // 同课程已排得越多,越不推荐(分散风险)
+        const score = (rev - cost - chk.issues.filter(i => i.lv === 'yellow').length * 150) * Math.pow(0.55, same);
+        out.push({ p, est: e, lv: chk.lv, score: Math.round(score), issues: chk.issues });
+      }));
+    });
+  });
+  out.sort((a, b) => b.score - a.score);
+  const per = {}; const res = [];
+  for (const o of out) { per[o.p.courseId] = (per[o.p.courseId] || 0) + 1; if (per[o.p.courseId] > 1) continue; res.push(o); if (res.length >= (limit || 5)) break; }
+  return res.filter(o => o.score > 0);
+}
+/* 助教培养线:满意度≥80 的在读学员,¥300 培养;让老师可带 6 节课、教学力 +3,每周补贴 ¥80 */
+function taCandidates(s, tid) {
+  return s.classes.filter(c => c.teacherId === tid && c.status === 'running').flatMap(c => c.students.map(i => s.students[i])).filter(st => st.sat >= 80 && !(s.tas || []).some(x => x.sid === st.id));
+}
+function recruitTA(s, sid, tid) {
+  if (hasTA(s, tid)) return { ok: false, msg: '这位老师已有助教' };
+  if (s.tas.length >= 2) return { ok: false, msg: '最多同时 2 名助教' };
+  if (s.cash < 300) return { ok: false, msg: '培养需要 ¥300' };
+  const st = s.students[sid]; if (!st || st.sat < 80) return { ok: false, msg: '助教需满意度≥80' };
+  money(s, 'event', -300); s.tas.push({ sid, tid, sem: s.sem }); st.sat = Math.min(100, st.sat + 8); s.teachers[tid].relation += 5;
+  note(s, `${st.name}成为${TEACHERS[tid].name}的助教`); return { ok: true, msg: `${st.name}当上助教:${TEACHERS[tid].name}可带6节课,教学力+3` };
+}
+function dismissTA(s, tid) { s.tas = s.tas.filter(x => x.tid !== tid); return { ok: true, msg: '助教已卸任' }; }
 function cancelPlayerClass(s, cid) {
   const c = s.classes.find(x => x.id === cid); if (!c || !['recruit', 'running', 'pending'].includes(c.status)) return { ok: false, msg: '无法取消' };
   cancelClass(s, c, c.status !== 'recruit' || c.students.length > 0); return { ok: true, msg: '已取消并退费' };
@@ -558,10 +652,19 @@ function stats(s) {
   const st = s.students; return { enrolled: st.filter(x => x.state === 'enrolled').length, aware: st.filter(x => x.state === 'aware' || x.state === 'intent').length, total: st.length };
 }
 function serialize(s) { return JSON.stringify(s); }
-function deserialize(txt) { const s = JSON.parse(txt); if (!s || s.v !== 1) throw new Error('bad save'); return s; }
+function migrate(s) {
+  if (s.v === 1) { // v1 -> v2:新老师/新课程/助教/电费;给旧学员补发新课程兴趣(用存档自己的 rng,保证可复现)
+    TEACHER_IDS.forEach(id => { if (!s.teachers[id]) s.teachers[id] = { hired: false, mode: 'fixed', share: 0.35, relation: 60, mood: 70, rateMult: 1, left: false }; });
+    s.tas = s.tas || []; s.flags.power = s.flags.power || 0;
+    s.students.forEach(st => { if (!st.interests.some(i => !['cal', 'bdj', 'gui', 'jazz', 'photo'].includes(i)) && chance(s, 0.4)) { const o = pick(s, SEGS[st.seg].pref2); if (!st.interests.includes(o)) st.interests.push(o); } });
+    s.v = 2;
+  }
+  return s;
+}
+function deserialize(txt) { const s = JSON.parse(txt); if (!s || (s.v !== 1 && s.v !== 2)) throw new Error('bad save'); return migrate(s); }
 
 const G = { SLOTS, WEEKDAY, SEGS, CONV, COURSES, COURSE_IDS, TEACHERS, TEACHER_IDS, THEMES, CIRCLES, VENUES, LABEL, REP_NAME, SAVE_KEY, WEEK_FIXED,
   newGame, hire, teacherRate, checkClass, estimateFill, openClass, cancelPlayerClass, buyPoster, sendNewsletter, runTrial, advanceWeek, currentEvent, resolve,
-  applyFund, holdCharity, openEarlyBird, buildDance, todos, stats, serialize, deserialize, repLevel, dateInfo, live, clsEnd, slotName };
+  applyFund, holdCharity, openEarlyBird, buildDance, buildRoom, moveClass, recommend, taCandidates, recruitTA, dismissTA, todos, stats, serialize, deserialize, repLevel, dateInfo, live, clsEnd, slotName };
 if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.G = G;
 })(typeof window !== 'undefined' ? window : globalThis);

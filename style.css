@@ -80,3 +80,33 @@ table.t td,table.t th{border-bottom:1px solid #ffffff18;padding:3px 6px;text-ali
   main{padding:5px;gap:5px}#side{width:230px}
   td.cell{height:44px;min-width:90px}
 }
+
+#toast.bad{background:var(--red);color:#fff}
+.rec{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0003;border-radius:8px;padding:6px 8px;margin-top:6px}
+#tabs button.pulse{animation:pulse 1.2s infinite;border-color:var(--lamp)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #f2c07888}50%{box-shadow:0 0 0 6px #f2c07800}}
+.dlg{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.float{position:fixed;z-index:30;font-weight:700;font-size:18px;pointer-events:none;animation:floatup 1.5s ease-out forwards;text-shadow:0 1px 3px #000}
+.float.up{color:var(--green)}.float.down{color:var(--red)}
+@keyframes floatup{from{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
+td.cell.has{animation:pop .25s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 触屏:更大的点击区域 */
+@media (pointer:coarse){
+  .btn{min-height:40px;padding:6px 14px}.btn.sm{min-height:34px;padding:4px 10px}
+  #tabs button{min-height:40px}td.cell{height:64px}.ccard{min-height:52px}
+  .dlg select,.dlg input{min-height:40px;font-size:16px}
+}
+/* 手机横屏:顶栏压缩,侧栏收窄,课表紧凑 */
+@media (max-height:480px) and (orientation:landscape){
+  #guide{padding:2px 8px;font-size:12px}#tabs button{padding:3px 10px}
+  .dlg{max-height:96vh;padding:8px 12px}.lib{gap:4px}.ccard{min-width:96px;padding:3px 6px;font-size:12px}
+  .box{padding:4px 8px}.roster{max-height:90px}
+  #modal{align-items:flex-start;overflow:auto}
+}
+@media (max-height:480px) and (orientation:landscape){
+  html,body{height:100%}#app{height:100%;min-height:0}
+  main{flex-direction:row;overflow:hidden}#left{flex:1}#panel{overflow:auto}
+  #side{width:210px;flex-direction:column;flex-wrap:nowrap}#side .box{min-width:0;flex:none}
+}

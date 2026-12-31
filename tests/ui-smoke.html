@@ -20,6 +20,16 @@ try{
  // 冲突测试:同教室同时段
  click(document.querySelector('td.cell.has'))
  out.push('cell-occupied-opens-class-detail:'+!!document.querySelector('[data-a="cancelcls"]'));click(byA('close'));
+ // 智能推荐 / 调课 / 助教 / 咖啡吧台 / 静音
+ click(byA('tab',{v:'teach'}));click(byA('hire',{id:'liu',mode:'share'}));click(byA('hire',{id:'tong',mode:'fixed'}));
+ click(byA('tab',{v:'sched'}));click(byA('rec'));out.push('rec-items:'+document.querySelectorAll('[data-a="recopen"]').length);
+ click(byA('recopen',{i:'0'}));out.push('classes-after-rec:'+__game.S.classes.length);
+ const mv=document.querySelectorAll('td.cell.has')[0];click(mv);click(byA('move'));
+ const ms=document.querySelector('[data-f="mslot"]');ms.value='Thu';ms.dispatchEvent(new Event('change',{bubbles:true}));
+ out.push('move-check:'+document.getElementById('chk').textContent.slice(0,60));click(byA('domove'));
+ if(!document.getElementById('modal').hidden)click(byA('close'));
+ click(byA('tab',{v:'recruit'}));click(byA('bar'));
+ click(byA('menu'));click(byA('mute'));click(byA('close'));
  click(byA('tab',{v:'recruit'}));click(byA('news',{i:'2'}));click(byA('poster'));
  $('#trC').value='bdj';$('#trT').value='zhou';click(byA('trial'));
  for(const t of ['market','books','sched'])click(byA('tab',{v:t}));
@@ -38,6 +48,10 @@ try{
  // 进入下一学期
  const ev=document.querySelector('#modal [data-a="ev"]');if(ev)ev.click();
  out.push('after: sem='+__game.S.sem+' week='+__game.S.week+' phase='+__game.S.phase);
+ click(byA('tab',{v:'teach'}));const tb=byA('mkta');out.push('ta-button:'+!!tb);
+ // 旧存档(v1)迁移
+ const old=JSON.parse(localStorage.getItem(G.SAVE_KEY));old.v=1;delete old.tas;Object.keys(old.teachers).filter(k=>['ann','qin','jay','yu','tong'].includes(k)).forEach(k=>delete old.teachers[k]);
+ const mg=G.deserialize(JSON.stringify(old));out.push('migrated v='+mg.v+' teachers='+Object.keys(mg.teachers).length+' tas='+mg.tas.length);
  click(byA('tab',{v:'sched'}));
  out.push('OK');
 }catch(e){out.push('EXC '+e.message+' '+e.stack)}
